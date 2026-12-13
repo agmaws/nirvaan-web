@@ -9,7 +9,10 @@
     <title>Nirvaan LLC | AI & Cloud Consulting for Government</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="bg-navy-950 text-slate-100 antialiased">
+  <body class="bg-navy-950 text-slate-100 antialiased relative overflow-x-hidden">
+    <!-- Mouse spotlight effect -->
+    <div id="spotlight" class="pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-300"></div>
+
     <header class="border-b border-navy-800 bg-navy-950/80 backdrop-blur sticky top-0 z-50">
       <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <a href="/" class="text-xl font-semibold tracking-tight text-white">
@@ -69,6 +72,72 @@
       const btn = document.getElementById('menu-btn');
       const menu = document.getElementById('mobile-menu');
       btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+
+      // Spotlight effect
+      const spotlight = document.getElementById('spotlight');
+      document.addEventListener('mousemove', (e) => {
+        if (!spotlight) return;
+        const x = e.clientX;
+        const y = e.clientY;
+        spotlight.style.background = `radial-gradient(600px circle at ${x}px ${y}px, rgba(56, 189, 248, 0.15), transparent 40%)`;
+        spotlight.style.opacity = '1';
+      });
+      document.addEventListener('mouseleave', () => {
+        if (spotlight) spotlight.style.opacity = '0';
+      });
+    </script>
+
+    <!-- Lightweight chatbot -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50">
+      <button id="chat-toggle" class="w-14 h-14 rounded-full bg-accent-600 hover:bg-accent-500 text-white shadow-lg flex items-center justify-center transition transform hover:scale-105" aria-label="Open chat">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+      </button>
+      <div id="chat-panel" class="hidden absolute bottom-16 right-0 w-80 max-w-[calc(100vw-3rem)] bg-navy-900 border border-navy-700 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="bg-navy-800 px-4 py-3 flex items-center justify-between">
+          <div class="text-sm font-medium text-white">Nirvaan Assistant</div>
+          <button id="chat-close" class="text-slate-400 hover:text-white">✕</button>
+        </div>
+        <div id="chat-messages" class="h-64 overflow-y-auto p-4 space-y-3 text-sm">
+          <div class="bg-navy-800 rounded-lg px-3 py-2 text-slate-200">Hi — how can I help with your AI or cloud project?</div>
+        </div>
+        <form id="chat-form" class="border-t border-navy-700 p-3 flex gap-2">
+          <input id="chat-input" type="text" placeholder="Ask about services..." class="flex-1 bg-navy-950 border border-navy-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-accent-500" />
+          <button type="submit" class="px-3 py-2 bg-accent-600 hover:bg-accent-500 rounded-lg text-white text-sm">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById('chat-toggle');
+      const panel = document.getElementById('chat-panel');
+      const close = document.getElementById('chat-close');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const messages = document.getElementById('chat-messages');
+
+      toggle?.addEventListener('click', () => panel?.classList.toggle('hidden'));
+      close?.addEventListener('click', () => panel?.classList.add('hidden'));
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = input?.value.trim();
+        if (!text || !messages || !input) return;
+        const userMsg = document.createElement('div');
+        userMsg.className = 'bg-accent-600/20 rounded-lg px-3 py-2 text-slate-100 ml-8';
+        userMsg.textContent = text;
+        messages.appendChild(userMsg);
+        input.value = '';
+        messages.scrollTop = messages.scrollHeight;
+
+        // Simple placeholder reply (can be replaced with real AI later)
+        setTimeout(() => {
+          const botMsg = document.createElement('div');
+          botMsg.className = 'bg-navy-800 rounded-lg px-3 py-2 text-slate-200';
+          botMsg.textContent = 'Thanks — Anant will follow up shortly. For immediate details see the Services or Contact pages, or email anant.mistry@gmail.com.';
+          messages.appendChild(botMsg);
+          messages.scrollTop = messages.scrollHeight;
+        }, 600);
+      });
     </script>
   </body>
 </html>
