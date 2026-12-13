@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950"></div>
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-1/4 -left-20 w-96 h-96 bg-accent-500/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
+      <div class="max-w-3xl">
+        <p class="text-accent-400 font-medium tracking-wide text-sm uppercase mb-4">Government & Public Sector Consulting</p>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+          AI & Cloud Expertise<br />
+          <span class="text-accent-400">for Mission-Critical Work</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-slate-300 leading-relaxed">
+          Nirvaan LLC delivers practical AI, cloud architecture, and data solutions for state, local, and federal agencies. Small projects. High impact. Proven government experience.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+          <a href="/contact" class="inline-flex justify-center items-center px-6 py-3 rounded-lg bg-accent-600 hover:bg-accent-500 text-white font-medium transition">
+            Start a Conversation
+          </a>
+          <a href="/services" class="inline-flex justify-center items-center px-6 py-3 rounded-lg border border-navy-600 hover:border-accent-500 text-slate-200 hover:text-white font-medium transition">
+            View Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="max-w-6xl mx-auto px-6 py-20">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 rounded-2xl bg-navy-900/50 border border-navy-800">
+        <div class="text-accent-400 text-2xl font-bold mb-2">32+</div>
+        <div class="text-white font-medium">Years of IT Leadership</div>
+        <p class="mt-2 text-sm text-slate-400">Cloud architecture, data engineering, and AI/ML across government and Fortune 500 environments.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-navy-900/50 border border-navy-800">
+        <div class="text-accent-400 text-2xl font-bold mb-2">GovCloud</div>
+        <div class="text-white font-medium">Public Sector Depth</div>
+        <p class="mt-2 text-sm text-slate-400">ITAR, FedRAMP High, IL5, and mission-critical workloads in AWS GovCloud.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-navy-900/50 border border-navy-800">
+        <div class="text-accent-400 text-2xl font-bold mb-2">AI/ML</div>
+        <div class="text-white font-medium">Practical AI Delivery</div>
+        <p class="mt-2 text-sm text-slate-400">From fraud detection and IDP to GenAI systems for Medicare and other federal programs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services preview -->
+  <section class="border-t border-navy-800 bg-navy-900/30">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <h2 class="text-3xl font-bold text-white mb-4">How We Help</h2>
+      <p class="text-slate-400 max-w-2xl mb-12">Focused support for agencies that need senior expertise without a large engagement.</p>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-xl border border-navy-800 hover:border-accent-600/50 transition">
+          <h3 class="text-lg font-semibold text-white">AI & Machine Learning</h3>
+          <p class="mt-2 text-slate-400 text-sm">GenAI systems, document intelligence, anomaly detection, and custom model guidance for government use cases.</p>
+        </div>
+        <div class="p-6 rounded-xl border border-navy-800 hover:border-accent-600/50 transition">
+          <h3 class="text-lg font-semibold text-white">Cloud Architecture</h3>
+          <p class="mt-2 text-slate-400 text-sm">AWS, GCP, and hybrid designs with a focus on security, compliance, and cost-effective modernization.</p>
+        </div>
+        <div class="p-6 rounded-xl border border-navy-800 hover:border-accent-600/50 transition">
+          <h3 class="text-lg font-semibold text-white">Data Engineering</h3>
+          <p class="mt-2 text-slate-400 text-sm">Data platforms, ETL, warehouses, and pipelines that support analytics and AI workloads.</p>
+        </div>
+        <div class="p-6 rounded-xl border border-navy-800 hover:border-accent-600/50 transition">
+          <h3 class="text-lg font-semibold text-white">Program & Process Advisory</h3>
+          <p class="mt-2 text-slate-400 text-sm">Assessments, automation opportunities, and modernization planning for public sector teams.</p>
+        </div>
+      </div>
+      <div class="mt-10">
+        <a href="/services" class="text-accent-400 hover:text-accent-300 font-medium">See all services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <h2 class="text-3xl font-bold text-white">Ready to discuss a project?</h2>
+    <p class="mt-4 text-slate-400 max-w-xl mx-auto">Whether you need a short assessment, architecture review, or hands-on AI implementation support, let’s talk.</p>
+    <a href="/contact" class="mt-8 inline-flex items-center px-6 py-3 rounded-lg bg-accent-600 hover:bg-accent-500 text-white font-medium transition">
+      Contact Anant
+    </a>
+  </section>
+</Layout>
